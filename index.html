@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ERGO AI — Monitor de ergonomía</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <main class="app">
+
+        <header class="navbar">
+
+            <a class="brand" href="./">
+                <svg viewBox="0 0 24 24" width="30" height="30"
+                    fill="none" stroke="currentColor" stroke-width="1.4">
+                    <path d="M20 3C10 3 4 8 4 15c0 3 2 5 5 5C17 20 21 12 20 3Z"/>
+                    <path d="M3 22L15 10"/>
+                </svg>
+                ERGO AI
+            </a>
+
+            <div class="nav-info">
+                <span>LABORATORIO 08</span>
+
+                <div class="status">
+                    <span id="status-dot"></span>
+                    <span id="estadoModelo">Modelo inactivo</span>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="heading">
+
+            <span class="eyebrow">
+                BIENESTAR · INTELIGENCIA ARTIFICIAL
+            </span>
+
+            <h1>El equilibrio comienza contigo.</h1>
+
+            <p>Monitor inteligente de ergonomía</p>
+
+        </section>
+
+        <section class="dashboard">
+
+            <!-- Cámara y esqueleto corporal -->
+
+            <article class="panel camera-panel">
+
+                <div class="panel-header">
+                    <h2>Monitor en vivo</h2>
+                    <span id="live">OFFLINE</span>
+                </div>
+
+                <div class="camera-frame">
+
+                    <canvas id="canvas" width="400" height="400"></canvas>
+
+                    <div id="placeholder">
+                        <span class="camera-symbol">◎</span>
+                        <p>Monitoreo desactivado</p>
+                    </div>
+
+                    <div class="corner top-left"></div>
+                    <div class="corner top-right"></div>
+                    <div class="corner bottom-left"></div>
+                    <div class="corner bottom-right"></div>
+
+                </div>
+
+                <button id="btnIniciar" onclick="alternarMonitoreo()">
+                    Iniciar monitoreo
+                </button>
+
+                <p class="camera-note">
+                    Tu cámara se procesa localmente.
+                </p>
+
+            </article>
+
+            <section class="results">
+
+                <!-- Semáforo -->
+
+                <article class="panel state-panel" id="statePanel">
+
+                    <span class="eyebrow">ESTADO POSTURAL</span>
+
+                    <div class="state-content">
+
+                        <div class="traffic-light">
+                            <span id="luzRoja" class="light red"></span>
+                            <span id="luzAmarilla" class="light yellow"></span>
+                            <span id="luzVerde" class="light green"></span>
+                        </div>
+
+                        <div class="state-text">
+                            <h2 id="estado">Sin monitoreo</h2>
+
+                            <p id="descripcion">
+                                Inicia la cámara para comenzar.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div id="timerBox" hidden>
+                        <p id="temporizador"></p>
+
+                        <div class="progress">
+                            <div id="timerBar"></div>
+                        </div>
+                    </div>
+
+                </article>
+
+                <!-- Probabilidades -->
+
+                <article class="panel classification">
+
+                    <h2>Confianza del modelo</h2>
+
+                    <div class="class-item">
+                        <div class="class-header">
+                            <span>Postura correcta</span>
+                            <span id="percent-correcta">0.00%</span>
+                        </div>
+
+                        <div class="progress">
+                            <div id="bar-correcta" class="bar green-bar"></div>
+                        </div>
+                    </div>
+
+                    <div class="class-item">
+                        <div class="class-header">
+                            <span>Mala postura</span>
+                            <span id="percent-mala">0.00%</span>
+                        </div>
+
+                        <div class="progress">
+                            <div id="bar-mala" class="bar red-bar"></div>
+                        </div>
+                    </div>
+
+                    <div class="class-item">
+                        <div class="class-header">
+                            <span>Ausente</span>
+                            <span id="percent-ausente">0.00%</span>
+                        </div>
+
+                        <div class="progress">
+                            <div id="bar-ausente" class="bar yellow-bar"></div>
+                        </div>
+                    </div>
+
+                </article>
+
+                <!-- Contador y alerta sonora -->
+
+                <article class="panel alerts-panel">
+
+                    <div class="alert-counter">
+                        <strong id="contadorAlertas">00</strong>
+
+                        <div>
+                            <h2>Alertas registradas</h2>
+                            <p>Durante esta sesión</p>
+                        </div>
+                    </div>
+
+                    <label class="voice-control">
+
+                        <span>Alerta por voz</span>
+
+                        <input type="checkbox" id="alertaVoz" checked>
+
+                        <span class="switch"></span>
+
+                    </label>
+
+                </article>
+
+            </section>
+
+        </section>
+
+        <footer>
+            <span>POSENET</span>
+            <span>TENSORFLOW.JS</span>
+            <span>PROCESAMIENTO LOCAL</span>
+        </footer>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/pose@0.8/dist/teachablemachine-pose.min.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
